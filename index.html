@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>leanicola — Portafolio</title>
+<meta name="description" content="leanicola: diseñador gráfico, fotógrafo y filmmaker de Uruguay. Lo mío es contar historias con imágenes. Branding, foto y video con onda. Pasá, mirá y hablemos.">
+<meta name="author" content="Leandro Nicola">
+<meta name="theme-color" content="#1b92fb">
+<meta property="og:type" content="website">
+<meta property="og:title" content="leanicola — Diseño, foto y video">
+<meta property="og:description" content="leanicola: diseñador gráfico, fotógrafo y filmmaker de Uruguay. Lo mío es contar historias con imágenes. Branding, foto y video con onda. Pasá, mirá y hablemos.">
+<meta property="og:locale" content="es_UY">
+<meta property="og:url" content="https://leanicola.com/">
+<meta property="og:image" content="https://leanicola.com/img/og-leanicola.jpg">
+<link rel="canonical" href="https://leanicola.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="leanicola — Diseño, foto y video">
+<meta name="twitter:description" content="leanicola: diseñador gráfico, fotógrafo y filmmaker de Uruguay. Lo mío es contar historias con imágenes. Branding, foto y video con onda. Pasá, mirá y hablemos.">
+<link rel="icon" type="image/png" sizes="32x32" href="img/fav32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/fav192.png">
+<!-- Etna Light y Light Italic desde Adobe Fonts (proyecto web "leanicola portafolio") -->
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+<link rel="stylesheet" href="https://use.typekit.net/iqh5aej.css">
+<link rel="apple-touch-icon" href="img/apple180.png">
+<style>
+  /* ================= Tipografías (poné los archivos en /fonts) ================= */
+  @font-face {
+    font-family: "Neue Montreal";
+    src: local("Neue Montreal Regular"), local("NeueMontreal-Regular"),
+         url("fonts/NeueMontreal-Regular.woff2") format("woff2");
+    font-weight: 400; font-style: normal; font-display: block;
+  }
+
+  /* ================= Ajustes rápidos ================= */
+  :root {
+    --size: 7vw;              /* 100pt en el diseño de referencia */
+    --leading: 0.9;           /* 90pt / 100pt */
+    --tracking-sans: 0;       /* Neue Montreal: tracking 0 */
+    --tracking-serif: -0.1em; /* Etna: tracking -100 */
+    --scale-x: 0.9;           /* Etna: escala horizontal 90% */
+    --scale-y: 1.5;           /* Etna: escala vertical 150% */
+    --swap: 600ms;            /* tiempo entre versión recta e itálica */
+
+    --ink: #111;
+    --muted: #6b7280;
+    --celeste: #1b92fb;       /* color del logo */
+    --paper: #fff;
+    --line: rgba(17,17,17,.14);
+    --pad: clamp(20px, 4vw, 64px);
+    --ease: cubic-bezier(.19,1,.22,1);
+    --bg: url("img/fondo-header.jpg");
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    color: var(--ink); background: var(--paper);
+    font-family: "Neue Montreal", "Helvetica Neue", Arial, sans-serif;
+    font-weight: 400; letter-spacing: var(--tracking-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+
+  /* Palabras en Etna estirada (igual que "leanicola") */
+  .serif {
+    font-family: "Etna", "etna", "Times New Roman", serif;
+    font-weight: 300; font-style: normal;
+    letter-spacing: var(--tracking-serif);
+    word-spacing: .2em;
+    display: inline-block;
+    transform: scale(var(--scale-x), var(--scale-y));
+    transform-origin: 50% 78%;
+  }
+  .serif.is-italic, .serif--italic { font-style: italic; }
+  .celeste { color: var(--celeste); }
+
+  /* Renglones con máscara para la animación de texto */
+  .line { display: block; overflow: hidden; padding: .06em .1em .12em; margin: -.06em 0 -.12em; }
+  .line.has-serif { padding-top: .6em; margin-top: -.6em; padding-bottom: .35em; margin-bottom: -.35em; }
+  .line + .line.has-serif { margin-top: -.3em; }  /* evita que la Etna estirada pise el renglón de arriba */
+  .line > span { display: inline-block; transform: translateY(110%); }
+  .is-in .line > span { animation: rise 1.1s var(--ease) forwards; }
+  .is-in .line:nth-child(1) > span { animation-delay: .15s; }
+  .is-in .line:nth-child(2) > span { animation-delay: .30s; }
+  .is-in .line:nth-child(3) > span { animation-delay: .45s; }
+  @keyframes rise { to { transform: translateY(0); } }
+
+  /* Aparición suave para bloques */
+  .fade { opacity: 0; transform: translateY(40px); transition: opacity 1s var(--ease), transform 1.2s var(--ease); }
+  .fade { transition-delay: var(--d, 0s); }
+  .fade.is-in { opacity: 1; transform: none; }
+
+  /* Título de sección (mismo cuerpo e interlineado que el header) */
+  .section-title {
+    font-size: var(--size); line-height: var(--leading);
+    font-weight: 400;
+  }
+
+  .section { padding: clamp(96px, 12vw, 200px) var(--pad); }
+
+  /* ================= Intro ================= */
+  .intro {
+    position: fixed; inset: 0; z-index: 100;
+    display: grid; place-items: center;
+    background: var(--paper);
+    transition: transform 1s var(--ease);
+  }
+  .intro.is-out { transform: translateY(-100%); }
+  /* La máscara toma el tamaño de la palabra para dejar lugar a la Etna estirada (150% de alto) */
+  .intro__mask { overflow: hidden; font-size: clamp(72px, 20vw, 340px); line-height: 1; padding: .45em .15em .3em; }
+  .intro__word { color: var(--celeste); }
+  .intro__l {
+    display: inline-block; transform: translateY(130%);
+    animation: introRise 1s var(--ease) forwards;
+    animation-delay: calc(.15s + var(--i) * .05s);
+  }
+  @keyframes introRise { to { transform: translateY(0); } }
+  body.is-intro { overflow: hidden; }
+  body.is-intro .nav { display: none; }
+
+  /* ================= Nav ================= */
+  .nav {
+    position: fixed; inset: 0 0 auto 0; z-index: 10;
+    height: var(--nav-h, 76px);
+    display: flex; align-items: center; justify-content: center;
+    background: #fff;
+    transform: translateY(-100%);
+    opacity: 0; visibility: hidden; pointer-events: none;
+    transition: transform .5s var(--ease), opacity .4s ease, visibility 0s linear .5s;
+  }
+  .nav.is-visible {
+    transform: translateY(0);
+    opacity: 1; visibility: visible; pointer-events: auto;
+    transition: transform .5s var(--ease), opacity .4s ease, visibility 0s;
+  }
+  .nav__logo { display: block; line-height: 0; }
+  .nav__logo img { height: 34px; width: auto; }
+  @media (max-width: 600px) {
+    .nav { --nav-h: 76px; }
+    .nav__logo img { height: 36px; }
+  }
+
+  /* ================= Header ================= */
+  .hero {
+    position: relative;
+    min-height: 100vh; min-height: 100svh;
+    display: grid; place-items: center;
+    background: #cfe2f3 var(--bg) center / cover no-repeat;
+    overflow: hidden;
+  }
+  .hero__title {
+    font-size: var(--size); line-height: var(--leading);
+    font-weight: 400; text-align: center;
+  }
+
+  /* Selector de idioma */
+  .lang {
+    position: absolute; top: clamp(18px, 2.5vw, 32px); right: var(--pad); z-index: 5;
+    display: flex; align-items: center; gap: 6px;
+    font-size: clamp(14px, 1.1vw, 17px); color: rgba(17,17,17,.4);
+  }
+  .lang button {
+    font: inherit; background: none; border: 0; padding: 4px 2px; cursor: pointer;
+    color: rgba(17,17,17,.4); transition: color .3s;
+  }
+  .lang button:hover { color: var(--ink); }
+  .lang button.is-active { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+
+  /* ================= Sobre mí ================= */
+  .about__grid {
+    display: grid; grid-template-columns: 5fr 7fr; gap: clamp(32px, 6vw, 120px);
+    align-items: stretch; margin-top: clamp(56px, 7vw, 120px);
+  }
+  .about__photo {
+    position: relative; aspect-ratio: 41 / 50; border-radius: 4px; overflow: hidden; /* recorta solo arriba de la cabeza */
+    background: #cfe2f3 var(--bg) 20% 80% / cover;
+  }
+  /* Foto: se descubre de abajo hacia arriba y tiene parallax al scrollear */
+  .about__photo::after {
+    content: ""; position: absolute; inset: 0; background: var(--paper);
+    transform-origin: 50% 0; transition: transform 1.4s var(--ease);
+  }
+  .about__photo.is-in::after { transform: scaleY(0); }
+  .about__photo img {
+    width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%;
+    --s: 1.35;
+    transform: translateY(var(--py, 0px)) scale(var(--s));
+    transform-origin: 50% 70%;
+    transition: transform 1.8s var(--ease);
+  }
+  .about__photo.is-in img { --s: 1.08; }
+  .about__photo.is-in:hover img { --s: 1.12; }
+  /* Frase arriba, párrafos abajo: la columna acompaña el alto de la foto */
+  .about__body { display: flex; flex-direction: column; justify-content: space-between; gap: clamp(32px, 4vw, 64px); }
+  .about__lead {
+    font-size: clamp(32px, 4vw, 64px); line-height: 1.05; max-width: 14em;
+  }
+  .about__lead .serif { color: var(--celeste); }
+  .about__lead .line { padding-left: 0; padding-right: 0; }
+  .about__lead .line + .line.has-serif { margin-top: -.6em; }
+  .about__text {
+    columns: 2; column-gap: clamp(20px, 2.5vw, 40px);
+    font-size: clamp(16px, 1.15vw, 19px); line-height: 1.55; color: #333;
+  }
+  .about__text p { break-inside: avoid; margin-bottom: 1em; }
+  .about__text p + p { margin-top: 0; }
+  .about__text p:last-child { margin-bottom: 0; }
+  .about__link { white-space: nowrap; color: var(--celeste); border-bottom: 1px solid currentColor; }
+  .about__link:hover { color: var(--ink); }
+  .facts {
+    list-style: none; display: grid; grid-template-columns: repeat(4, 1fr);
+    margin-top: clamp(56px, 7vw, 120px); border-top: 1px solid var(--line);
+  }
+  .facts li {
+    display: grid; gap: 10px; padding: 24px 24px 0 0;
+    font-size: clamp(15px, 1.1vw, 18px); line-height: 1.4;
+  }
+  .facts li + li { padding-left: 24px; border-left: 1px solid var(--line); }
+  /* Franja de datos: la línea se dibuja y los datos entran uno por uno */
+  .facts { border-top-color: transparent; position: relative; }
+  .facts::before {
+    content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: var(--line);
+    transform: scaleX(0); transform-origin: 0 50%; transition: transform 1.4s var(--ease);
+  }
+  .facts.is-in::before { transform: scaleX(1); }
+  .facts li { opacity: 0; transform: translateY(24px); transition: opacity .9s var(--ease), transform 1.1s var(--ease); transition-delay: calc(.3s + var(--d, 0s)); }
+  .facts.is-in li { opacity: 1; transform: none; }
+  .facts li b { font-weight: 400; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+
+  /* ================= Proyectos ================= */
+  .projects { background: #f4f8fb; }
+  .projects__head {
+    display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap;
+  }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+  .filters button {
+    font: inherit; font-size: 15px; cursor: pointer;
+    padding: 10px 18px; border-radius: 999px;
+    border: 1px solid var(--line); background: transparent; color: var(--ink);
+    transition: background .3s, color .3s, border-color .3s;
+  }
+  .filters button:hover { border-color: var(--ink); }
+  .filters button.is-active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  .cards {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: clamp(16px, 2vw, 32px); margin-top: clamp(48px, 6vw, 96px);
+  }
+  .card { display: block; transition: opacity .5s, transform .5s var(--ease); }
+  .card.is-hidden { display: none; }
+  .card__media {
+    position: relative; aspect-ratio: 808 / 632; overflow: hidden; border-radius: 4px;
+    background: #cfe2f3 var(--bg) center / cover;
+  }
+  .card__img {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    transform: scale(1.02); transition: transform 1.2s var(--ease);
+  }
+  .card:hover .card__img { transform: scale(1.08); }
+  .card__num {
+    position: absolute; top: 14px; left: 16px; z-index: 2; font-size: 13px; color: #111;
+    background: rgba(255,255,255,.85); padding: 4px 9px; border-radius: 999px;
+  }
+  .card__meta {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+    padding: 16px 2px 0; border-bottom: 1px solid var(--line); padding-bottom: 14px;
+  }
+  .card__title { font-size: clamp(18px, 1.4vw, 22px); }
+  .card__tag { font-size: 14px; color: var(--muted); white-space: nowrap; }
+
+  .projects__more { display: flex; justify-content: center; margin-top: clamp(48px, 6vw, 96px); }
+
+  /* ================= Contacto ================= */
+  .contact {
+    position: relative; text-align: center; overflow: hidden;
+    background: #cfe2f3 var(--bg) center / cover no-repeat;
+  }
+  .contact__mail {
+    display: inline-block; margin-top: clamp(40px, 5vw, 80px);
+    font-size: clamp(24px, 3.4vw, 56px); line-height: 1.1;
+    border-bottom: 2px solid currentColor; padding-bottom: .1em;
+    transition: color .3s;
+  }
+  .contact__mail:hover { color: var(--celeste); }
+  .form {
+    max-width: 820px; margin: clamp(40px, 5vw, 80px) auto 0; text-align: left;
+    display: grid; gap: clamp(20px, 2.4vw, 32px);
+  }
+  .form__row { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 2.4vw, 32px); }
+  .field { position: relative; }
+  .field input, .field textarea {
+    width: 100%; font: inherit; color: var(--ink);
+    font-size: clamp(18px, 1.5vw, 24px); line-height: 1.3;
+    background: transparent; border: 0; border-bottom: 1px solid rgba(17,17,17,.35);
+    padding: 26px 0 12px; border-radius: 0; outline: none; resize: vertical;
+    transition: border-color .3s;
+  }
+  .field textarea { min-height: 150px; }
+  .field label {
+    position: absolute; left: 0; top: 26px; pointer-events: none;
+    font-size: clamp(18px, 1.5vw, 24px); color: rgba(17,17,17,.55);
+    transform-origin: 0 0; transition: transform .4s var(--ease), color .3s;
+  }
+  .field input:focus, .field textarea:focus { border-color: var(--ink); }
+  .field input:focus + label, .field textarea:focus + label,
+  .field input:not(:placeholder-shown) + label, .field textarea:not(:placeholder-shown) + label {
+    transform: translateY(-24px) scale(.62); color: var(--ink);
+  }
+  .field.is-error input, .field.is-error textarea { border-color: #d93025; }
+  .field.is-error label { color: #d93025; }
+  .form__foot { display: flex; flex-direction: column-reverse; align-items: center; gap: 16px; text-align: center; }
+  .form__status { font-size: 15px; color: var(--muted); min-height: 1.4em; }
+  .form__send { font: inherit; font-size: 16px; cursor: pointer; }
+  .form__send:disabled { opacity: .5; cursor: wait; }
+  @media (max-width: 600px) { .form__row { grid-template-columns: 1fr; } }
+
+  .contact__btns { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: clamp(32px, 4vw, 56px); }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 14px 24px; border-radius: 999px; font-size: 16px;
+    border: 1px solid var(--ink); transition: background .3s, color .3s;
+  }
+  .btn:hover { background: var(--ink); color: #fff; }
+  .btn--solid { background: var(--ink); color: #fff; }
+  .btn--solid:hover { background: var(--celeste); border-color: var(--celeste); }
+
+  /* ================= Footer ================= */
+  .footer { padding: clamp(48px, 6vw, 96px) var(--pad) 28px; background: #fff; }
+  .footer__top {
+    display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 32px;
+    padding-bottom: clamp(40px, 5vw, 80px); border-bottom: 1px solid var(--line);
+  }
+  .footer__logo img { height: clamp(48px, 6vw, 96px); width: auto; }
+  .footer__tag { margin-top: 16px; color: var(--muted); font-size: 15px; }
+  .footer h4 { font-weight: 400; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 14px; }
+  .footer ul { list-style: none; display: grid; gap: 8px; font-size: 16px; }
+  .footer ul a:hover { color: var(--celeste); }
+  .footer__bottom {
+    display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    padding-top: 24px; font-size: 14px; color: var(--muted);
+  }
+  .footer__bottom a:hover { color: var(--ink); }
+
+  /* ================= Responsive ================= */
+  @media (max-width: 980px) {
+    .cards { grid-template-columns: repeat(2, 1fr); }
+    .about__grid { grid-template-columns: 1fr; }
+    .about__photo { max-width: 480px; }
+    .facts { grid-template-columns: 1fr 1fr; row-gap: 32px; }
+    .facts li:nth-child(3) { padding-left: 0; border-left: 0; }
+  }
+  @media (max-width: 600px) {
+    :root { --size: 11vw; }
+    .hero__title { font-size: 9.2vw; }
+    html[lang="en"] .hero__title { font-size: 7.6vw; }  /* en inglés el último renglón es más largo */
+
+    /* ---- Celular: todo centrado ---- */
+    .section-title, .about__lead, .about__text, .projects__head, .contact, .footer { text-align: center; }
+    .about__photo { margin: 0 auto; }
+    .about__lead { max-width: none; }
+    .about__lead .line { text-align: center; }
+    .projects__head { flex-direction: column; align-items: center; }
+    .filters { justify-content: center; }
+    .card__meta { flex-direction: column; align-items: center; text-align: center; gap: 4px; }
+    .facts { grid-template-columns: 1fr; text-align: center; }
+    .facts li, .facts li + li, .facts li:nth-child(3) { padding: 20px 0; border-left: 0; border-bottom: 1px solid var(--line); justify-items: center; }
+    .facts li:last-child { border-bottom: 0; }
+    .form { text-align: left; }
+    .form__foot { flex-direction: column-reverse; align-items: center; text-align: center; }
+    .footer__top { grid-template-columns: 1fr 1fr; justify-items: center; }
+    .footer__logo { display: inline-block; }
+    .footer__bottom { flex-direction: column; align-items: center; text-align: center; }
+    .cards { grid-template-columns: 1fr; }
+    .about__text { columns: 1; }
+    .footer__top { grid-template-columns: 1fr 1fr; }
+    .footer__brand { grid-column: 1 / -1; }
+
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .line > span { transform: none !important; animation: none !important; }
+    .fade, .facts li { opacity: 1; transform: none; transition: none; }
+    .about__photo::after { display: none; }
+    .intro { display: none; }
+    .about__photo img { --s: 1.08 !important; transition: none; }
+    .facts::before { transform: none; }
+  }
+</style>
+</head>
+<body class="is-intro">
+
+  <!-- ================= INTRO ================= -->
+  <div class="intro" aria-hidden="true">
+    <div class="intro__mask"><span class="serif intro__word"><span class="intro__l" style="--i:0">l</span><span class="intro__l" style="--i:1">e</span><span class="intro__l" style="--i:2">a</span><span class="intro__l" style="--i:3">n</span><span class="intro__l" style="--i:4">i</span><span class="intro__l" style="--i:5">c</span><span class="intro__l" style="--i:6">o</span><span class="intro__l" style="--i:7">l</span><span class="intro__l" style="--i:8">a</span></span></div>
+  </div>
+
+  <!-- ================= NAV ================= -->
+  <nav class="nav" aria-label="Principal">
+    <a class="nav__logo" href="#top" aria-label="leanicola, volver al inicio">
+      <img src="img/logo-leanicola.webp" alt="leanicola">
+    </a>
+  </nav>
+
+  <!-- ================= HEADER ================= -->
+  <header class="hero" id="top">
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" data-lang="es" class="is-active" aria-pressed="true">ES</button>
+      <span aria-hidden="true">/</span>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <h1 class="hero__title">
+      <span class="line has-serif"><span><span data-i18n="hero1">Hola! soy</span> <span class="serif swap name">leanicola</span>,</span></span>
+      <span class="line"><span><span data-i18n="hero2">Diseñador Gráfico,</span></span></span>
+      <span class="line"><span><span data-i18n="hero3">Fotógrafo y Filmaker</span></span></span>
+    </h1>
+  </header>
+
+  <main>
+
+    <!-- ================= SOBRE MÍ ================= -->
+    <section class="section about" id="sobre-mi">
+      <h2 class="section-title reveal">
+        <span class="line has-serif"><span><span data-i18n="aboutT1">Un poco</span> <span class="serif swap celeste" data-i18n="aboutT2">sobre mí</span></span></span>
+      </h2>
+
+      <div class="about__grid">
+        <div class="about__photo anim">
+          <img src="img/foto-sobre-mi.jpg" alt="Foto de leanicola">
+        </div>
+
+        <div class="about__body">
+          <p class="about__lead reveal">
+            <span class="line"><span><span data-i18n="lead1">Lo mío es contar</span></span></span>
+            <span class="line has-serif"><span><span data-i18n="lead2">historias con</span> <span class="serif serif--italic" data-i18n="lead3">imágenes</span>.</span></span>
+          </p>
+          <div class="about__text">
+            <p class="fade" style="--d:.1s" data-i18n="p1">Soy Leandro Nicola, tengo 20 años y estudio Diseño Gráfico y Diseño Digital en la Universidad ORT del Uruguay. Además trabajo como Diseñador JR en la agencia Hágale.</p>
+            <p class="fade" style="--d:.25s" data-i18n="p2">Arranqué la carrera convencidísimo de que lo mío era el diseño de identidad. Spoiler: la cámara me ganó. El branding me sigue copando, pero la fotografía y el filmmaking son lo que de verdad me vuela la cabeza.</p>
+            <p class="fade" style="--d:.4s" data-i18n="p3">Hoy no salgo sin ella. Con cada foto y cada video exploro estética, narrativa y dirección de arte, y eso es lo que hace que un proyecto pegue más fuerte. Siempre estoy aprendiendo algo nuevo, mirando tendencias y probando otras formas de contar historias.</p>
+            <p class="fade" style="--d:.55s"><span data-i18n="p4">Ahora busco proyectos reales y equipos que valoren la creatividad, el detalle y el diseño con intención. Si sos vos,</span> <a class="about__link" href="#contacto" data-i18n="p4link">hablemos →</a></p>
+          </div>
+
+        </div>
+      </div>
+
+      <ul class="facts anim">
+        <li style="--d:0s"><b data-i18n="f1">Estudio</b><span data-i18n-html="f1v">Diseño Gráfico y Diseño Digital<br>Universidad ORT del Uruguay</span></li>
+        <li style="--d:.12s"><b data-i18n="f2">Trabajo</b><span data-i18n-html="f2v">Diseñador JR<br>Agencia Hágale</span></li>
+        <li style="--d:.24s"><b data-i18n="f3">Me copa</b><span data-i18n-html="f3v">Fotografía, video,<br>dirección de arte y branding</span></li>
+        <li style="--d:.36s"><b data-i18n="f4">Busco</b><span data-i18n-html="f4v">Proyectos reales y<br>equipos creativos</span></li>
+      </ul>
+    </section>
+
+    <!-- ================= PROYECTOS ================= -->
+    <section class="section projects" id="proyectos">
+      <div class="projects__head">
+        <h2 class="section-title reveal">
+          <span class="line has-serif"><span><span data-i18n="projT1">Elegí un</span> <span class="serif swap celeste" data-i18n="projT2">proyecto</span></span></span>
+          <span class="line"><span><span data-i18n="projT3">para ver</span></span></span>
+        </h2>
+        <div class="filters fade" role="group" aria-label="Filtrar proyectos">
+          <button class="is-active" data-filter="all" data-i18n="fAll">Todos</button>
+          <button data-filter="diseno" data-i18n="tagD">Diseño</button>
+          <button data-filter="foto" data-i18n="tagF">Fotografía y video</button>
+          <!-- <button data-filter="film">Film</button>  activalo cuando subas proyectos de video -->
+        </div>
+      </div>
+
+      <!-- Cada tarjeta: href (link), imagen, título, etiqueta y data-cat (diseno | foto | film) -->
+      <div class="cards">
+        <a class="card fade" href="https://www.behance.net/gallery/258682253/Safari-Clvb-Friends" target="_blank" rel="noopener" data-cat="diseno" style="--d:0.0s">
+          <div class="card__media">
+            <img class="card__img" src="img/safari-clvb.webp" alt="Safari Clvb &amp; Friends" loading="lazy" referrerpolicy="no-referrer">
+            <span class="card__num">01</span>
+          </div>
+          <div class="card__meta"><span class="card__title">Safari Clvb &amp; Friends</span><span class="card__tag" data-i18n="tagD">Diseño</span></div>
+        </a>
+
+        <a class="card fade" href="https://www.behance.net/gallery/256998177/Social-Media-CTM-RUGBY-2026" target="_blank" rel="noopener" data-cat="diseno" style="--d:0.1s">
+          <div class="card__media">
+            <img class="card__img" src="img/ctm-social.webp" alt="Social Media CTM Rugby 2026" loading="lazy" referrerpolicy="no-referrer">
+            <span class="card__num">02</span>
+          </div>
+          <div class="card__meta"><span class="card__title">Social Media CTM Rugby 2026</span><span class="card__tag" data-i18n="tagD">Diseño</span></div>
+        </a>
+
+        <a class="card fade" href="https://www.behance.net/gallery/243284739/BITE-DE-AMOR" target="_blank" rel="noopener" data-cat="diseno" style="--d:0.2s">
+          <div class="card__media">
+            <img class="card__img" src="img/bite-de-amor.webp" alt="Bite de Amor" loading="lazy" referrerpolicy="no-referrer">
+            <span class="card__num">03</span>
+          </div>
+          <div class="card__meta"><span class="card__title">Bite de Amor</span><span class="card__tag" data-i18n="tagD">Diseño</span></div>
+        </a>
+
+        <a class="card fade" href="https://www.behance.net/gallery/247578031/CTM-RUGBY-SEMINARIO-Campeonato-Apertura-2026" target="_blank" rel="noopener" data-cat="foto" style="--d:0.0s">
+          <div class="card__media">
+            <img class="card__img" src="img/ctm-seminario.webp" alt="CTM Rugby · Seminario Apertura 2026" loading="lazy" referrerpolicy="no-referrer">
+            <span class="card__num">04</span>
+          </div>
+          <div class="card__meta"><span class="card__title" data-i18n="c4">CTM Rugby · Seminario Apertura 2026</span><span class="card__tag" data-i18n="tagF">Fotografía y video</span></div>
+        </a>
+
+        <a class="card fade" href="https://www.behance.net/gallery/245422833/FOTOGRAFIA-2026-RUGBY-Leandro-Nicola" target="_blank" rel="noopener" data-cat="foto" style="--d:0.1s">
+          <div class="card__media">
+            <img class="card__img" src="img/rugby-2026.webp" alt="Fotografía 2026 · Rugby" loading="lazy" referrerpolicy="no-referrer">
+            <span class="card__num">05</span>
+          </div>
+          <div class="card__meta"><span class="card__title" data-i18n="c5">Fotografía 2026 · Rugby</span><span class="card__tag" data-i18n="tagF">Fotografía y video</span></div>
+        </a>
+
+        <a class="card fade" href="https://www.behance.net/gallery/256746301/Copa-Davis-by-Generali-Uruguay-Estonia" target="_blank" rel="noopener" data-cat="foto" style="--d:0.2s">
+          <div class="card__media">
+            <img class="card__img" src="img/copa-davis.webp" alt="Copa Davis by Generali · Uruguay vs Estonia" loading="lazy" referrerpolicy="no-referrer">
+            <span class="card__num">06</span>
+          </div>
+          <div class="card__meta"><span class="card__title">Copa Davis by Generali · Uruguay vs Estonia</span><span class="card__tag" data-i18n="tagF">Fotografía y video</span></div>
+        </a>
+
+        <a class="card fade" href="https://www.instagram.com/p/Dfhies9xQeg/" target="_blank" rel="noopener" data-cat="foto" style="--d:0.0s">
+          <div class="card__media">
+            <img class="card__img" src="img/gira-argentina.webp" alt="Gira de rugby · Argentina 2026" loading="lazy" referrerpolicy="no-referrer">
+            <span class="card__num">07</span>
+          </div>
+          <div class="card__meta"><span class="card__title" data-i18n="c7">Gira de rugby · Argentina 2026</span><span class="card__tag" data-i18n="tagF">Fotografía y video</span></div>
+        </a>
+
+        <a class="card fade" href="https://www.instagram.com/p/Ddl__bhOAVi/" target="_blank" rel="noopener" data-cat="foto" style="--d:0.1s">
+          <div class="card__media">
+            <img class="card__img" src="img/hagale-copa-davis.webp" alt="Hágale × Copa Davis · Uruguay vs Estonia" loading="lazy" referrerpolicy="no-referrer">
+            <span class="card__num">08</span>
+          </div>
+          <div class="card__meta"><span class="card__title">Hágale × Copa Davis · Uruguay vs Estonia</span><span class="card__tag" data-i18n="tagF">Fotografía y video</span></div>
+        </a>
+
+        <a class="card fade" href="https://www.instagram.com/p/DgF7ZPZvbHl/" target="_blank" rel="noopener" data-cat="foto" style="--d:0.2s">
+          <div class="card__media">
+            <img class="card__img" src="img/hp-uruguay-open.webp" alt="Hush Puppies · Uruguay Open" loading="lazy" referrerpolicy="no-referrer">
+            <span class="card__num">09</span>
+          </div>
+          <div class="card__meta"><span class="card__title">Hush Puppies · Uruguay Open</span><span class="card__tag" data-i18n="tagF">Fotografía y video</span></div>
+        </a>
+
+        <a class="card fade" href="https://www.instagram.com/p/DdZsBjosFPt/" target="_blank" rel="noopener" data-cat="foto" style="--d:0.0s">
+          <div class="card__media">
+            <img class="card__img" src="img/hp-copa-davis.webp" alt="Hush Puppies · Copa Davis" loading="lazy" referrerpolicy="no-referrer">
+            <span class="card__num">10</span>
+          </div>
+          <div class="card__meta"><span class="card__title">Hush Puppies · Copa Davis</span><span class="card__tag" data-i18n="tagF">Fotografía y video</span></div>
+        </a>
+
+        <a class="card fade" href="https://www.instagram.com/p/Dg8No9yML3p/" target="_blank" rel="noopener" data-cat="foto" style="--d:0.1s">
+          <div class="card__media">
+            <img class="card__img" src="img/mango-renault.webp" alt="Mango Surf × Renault · La Paloma" loading="lazy" referrerpolicy="no-referrer">
+            <span class="card__num">11</span>
+          </div>
+          <div class="card__meta"><span class="card__title">Mango Surf × Renault · La Paloma</span><span class="card__tag" data-i18n="tagF">Fotografía y video</span></div>
+        </a>
+      </div>
+      <div class="projects__more fade">
+        <a class="btn" href="https://www.instagram.com/leanicola__/" target="_blank" rel="noopener" data-i18n="more">Ver más cositas ↗</a>
+      </div>
+    </section>
+
+    <!-- ================= CONTACTO ================= -->
+    <section class="section contact" id="contacto">
+      <h2 class="section-title reveal">
+        <span class="line has-serif"><span><span data-i18n="ctT1">¿Tenés un proyecto?</span></span></span>
+        <span class="line has-serif"><span><span class="serif swap celeste" data-i18n="ctT2">Hablemos</span></span></span>
+      </h2>
+      <!-- Los mensajes llegan a hola@leanicola.com a través de FormSubmit (formsubmit.co).
+           La primera vez que alguien envíe el formulario, FormSubmit te manda un mail para activarlo: confirmalo y listo. -->
+      <form class="form fade" data-to="hola@leanicola.com" action="https://formsubmit.co/ajax/hola@leanicola.com" method="POST" novalidate>
+        <div class="form__row">
+          <div class="field">
+            <input id="f-mail" name="email" type="email" placeholder=" " required autocomplete="email">
+            <label for="f-mail" data-i18n="lMail">Tu mail</label>
+          </div>
+          <div class="field">
+            <input id="f-asunto" name="asunto" type="text" placeholder=" " required>
+            <label for="f-asunto" data-i18n="lSub">Asunto</label>
+          </div>
+        </div>
+        <div class="field">
+          <textarea id="f-msg" name="mensaje" rows="5" placeholder=" " required></textarea>
+          <label for="f-msg" data-i18n="lMsg">Contame sobre tu proyecto</label>
+        </div>
+        <div class="form__foot">
+          <p class="form__status" role="status" aria-live="polite"></p>
+          <button class="btn btn--solid form__send" type="submit" data-i18n="send">Enviar mensaje →</button>
+        </div>
+      </form>
+      <div class="contact__btns fade">
+        <a class="btn" href="https://www.instagram.com/leanicola__/" target="_blank" rel="noopener">Instagram ↗</a>
+        <a class="btn" href="https://www.behance.net/leandronicola_" target="_blank" rel="noopener">Behance ↗</a>
+        <a class="btn" href="https://www.linkedin.com/in/leanicola-/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a class="footer__logo" href="#top"><img src="img/logo-leanicola.webp" alt="leanicola"></a>
+        <p class="footer__tag" data-i18n="ftTag">Diseñador Gráfico, Fotógrafo y Filmaker</p>
+      </div>
+      <div>
+        <h4 data-i18n="ftSec">Secciones</h4>
+        <ul>
+          <li><a href="#sobre-mi" data-i18n="nAbout">Sobre mí</a></li>
+          <li><a href="#proyectos" data-i18n="nProj">Proyectos</a></li>
+          <li><a href="#contacto" data-i18n="nCont">Contacto</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="ftRed">Redes</h4>
+        <ul>
+          <li><a href="https://www.instagram.com/leanicola__/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.behance.net/leandronicola_" target="_blank" rel="noopener">Behance</a></li>
+          <li><a href="https://www.linkedin.com/in/leanicola-/" target="_blank" rel="noopener">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© <span id="year">2026</span> leanicola. <span data-i18n="rights">Todos los derechos reservados.</span></span>
+      <a href="#top" data-i18n="top">Volver arriba ↑</a>
+    </div>
+  </footer>
+
+<script>
+  (function () {
+    const root = document.documentElement;
+    const css = (v) => getComputedStyle(root).getPropertyValue(v);
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // --- Etna estirada: compensa el ancho que sobra por la escala horizontal ---
+    const serifs = [...document.querySelectorAll('.serif')];
+    const fitOne = (el) => {
+      el.style.margin = '0';
+      const sx = parseFloat(css('--scale-x')) || 1;
+      const m = el.offsetWidth * (1 - sx) / 2;
+      el.style.margin = `0 ${-m}px`;
+    };
+    const fitAll = () => serifs.forEach(fitOne);
+    addEventListener('resize', fitAll);
+
+    // --- Nav ---
+    const nav = document.querySelector('.nav');
+    // Aparece al bajar y desaparece al subir (o al volver arriba de todo)
+    let lastY = scrollY;
+    const onScroll = () => {
+      const y = scrollY, dy = y - lastY;
+      if (y <= 80) nav.classList.remove('is-visible');
+      else if (dy > 4) nav.classList.add('is-visible');
+      else if (dy < -4) nav.classList.remove('is-visible');
+      if (Math.abs(dy) > 4) lastY = y;
+    };
+    addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // --- Header: animación de texto que se repite cada vez que volvés ---
+    const hero = document.querySelector('.hero');
+    const title = document.querySelector('.hero__title');
+    const name = document.querySelector('.name');
+    const play = () => { hero.classList.remove('is-in'); void hero.offsetWidth; hero.classList.add('is-in'); };
+
+    // --- Filtros de proyectos ---
+    const buttons = document.querySelectorAll('.filters button');
+    const cards = document.querySelectorAll('.card');
+    buttons.forEach(btn => btn.addEventListener('click', () => {
+      buttons.forEach(b => b.classList.toggle('is-active', b === btn));
+      const f = btn.dataset.filter;
+      cards.forEach(c => c.classList.toggle('is-hidden', f !== 'all' && c.dataset.cat !== f));
+      fitAll();
+    }));
+
+    // --- Idioma ES / EN (por defecto ES) ---
+    const EN = {
+      hero1: "Hi! I'm", hero2: 'Graphic Designer,', hero3: 'Photographer & Filmmaker',
+      aboutT1: 'A little', aboutT2: 'about me',
+      lead1: "I'm all about telling", lead2: 'stories with', lead3: 'images',
+      p1: "I'm Leandro Nicola, I'm 20 and I study Graphic Design and Digital Design at Universidad ORT Uruguay. I also work as a Junior Designer at Hágale agency.",
+      p2: 'I started my degree totally convinced that identity design was my thing. Spoiler: the camera won. I still love branding, but photography and filmmaking are what truly blow my mind.',
+      p3: "These days I never go out without it. With every photo and every video I explore aesthetics, storytelling and art direction, and that's what makes a project hit harder. I'm always learning something new, keeping up with trends and trying new ways to tell stories.",
+      p4: "Right now I'm looking for real projects and teams that value creativity, detail and intentional design. If that's you,",
+      p4link: "let's talk →",
+      f1: 'Studies', f2: 'Work', f3: "I'm into", f4: 'Looking for',
+      f1v: 'Graphic Design &amp; Digital Design<br>Universidad ORT Uruguay',
+      f2v: 'Junior Designer<br>Hágale agency',
+      f3v: 'Photography, video,<br>art direction &amp; branding',
+      f4v: 'Real projects and<br>creative teams',
+      projT1: 'Pick a', projT2: 'project', projT3: 'to check out',
+      fAll: 'All', tagD: 'Design', tagF: 'Photo & video',
+      c4: 'CTM Rugby · Apertura 2026 Seminar', c5: 'Photography 2026 · Rugby', c7: 'Rugby tour · Argentina 2026',
+      more: 'See more stuff ↗',
+      ctT1: 'Got a project?', ctT2: "Let's talk",
+      lMail: 'Your email', lSub: 'Subject', lMsg: 'Tell me about your project', send: 'Send message →',
+      ftTag: 'Graphic Designer, Photographer & Filmmaker', ftSec: 'Sections', ftRed: 'Socials',
+      nAbout: 'About me', nProj: 'Projects', nCont: 'Contact',
+      rights: 'All rights reserved.', top: 'Back to top ↑'
+    };
+    const MSG = {
+      es: { check: 'Revisá los campos marcados.', sending: 'Enviando…', ok: '¡Gracias! Te respondo a la brevedad.', fail: 'No se pudo enviar desde acá, te abro tu programa de mail.' },
+      en: { check: 'Please check the highlighted fields.', sending: 'Sending…', ok: "Thanks! I'll get back to you soon.", fail: "Couldn't send it from here, opening your email app." }
+    };
+    const ES = {};
+    document.querySelectorAll('[data-i18n]').forEach(el => { ES[el.dataset.i18n] ??= el.textContent; });
+    document.querySelectorAll('[data-i18n-html]').forEach(el => { ES[el.dataset.i18nHtml] ??= el.innerHTML; });
+    let lang = 'es';
+    const t = (k) => MSG[lang][k];
+    const setLang = (l) => {
+      lang = l;
+      const dict = l === 'en' ? EN : ES;
+      document.querySelectorAll('[data-i18n]').forEach(el => { const v = dict[el.dataset.i18n]; if (v != null) el.textContent = v; });
+      document.querySelectorAll('[data-i18n-html]').forEach(el => { const v = dict[el.dataset.i18nHtml]; if (v != null) el.innerHTML = v; });
+      document.documentElement.lang = l;
+      document.title = l === 'en' ? 'leanicola — Portfolio' : 'leanicola — Portafolio';
+      document.querySelectorAll('.lang button').forEach(b => {
+        const on = b.dataset.lang === l; b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', on);
+      });
+      try { localStorage.setItem('lang', l); } catch (e) {}
+      fitAll();
+    };
+    document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+    try { if (localStorage.getItem('lang') === 'en') setLang('en'); } catch (e) {}
+
+    // --- Formulario de contacto: los mensajes llegan a hola@leanicola.com ---
+    const form = document.querySelector('.form');
+    const status = form.querySelector('.form__status');
+    const sendBtn = form.querySelector('.form__send');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      let ok = true;
+      form.querySelectorAll('input, textarea').forEach(el => {
+        const bad = !el.value.trim() || (el.type === 'email' && !el.checkValidity());
+        el.closest('.field').classList.toggle('is-error', bad);
+        if (bad) ok = false;
+      });
+      if (!ok) { status.textContent = t('check'); return; }
+
+      const data = new FormData(form);
+      data.append('_subject', `Portafolio · ${data.get('asunto')}`);  // asunto del mail que te llega
+      data.append('_template', 'table');
+      data.append('_captcha', 'false');
+
+      status.textContent = t('sending');
+      sendBtn.disabled = true;
+      try {
+        const r = await fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok || j.success === 'false' || j.success === false) throw 0;
+        form.reset();
+        status.textContent = t('ok');
+      } catch {
+        // Si el servicio falla, abre el programa de mail con todo completo
+        const body = `${data.get('mensaje')}\n\n— ${data.get('email')}`;
+        location.href = `mailto:${form.dataset.to}?subject=${encodeURIComponent(data.get('asunto'))}&body=${encodeURIComponent(body)}`;
+        status.textContent = t('fail');
+      } finally {
+        sendBtn.disabled = false;
+      }
+    });
+    form.addEventListener('input', (e) => e.target.closest('.field')?.classList.remove('is-error'));
+
+    // --- Intro: "leanicola" aparece letra por letra, alterna recta / itálica y se va hacia arriba ---
+    const intro = document.querySelector('.intro');
+    const runIntro = (done) => {
+      if (!intro || reduced) { intro && intro.remove(); document.body.classList.remove('is-intro'); done(); return; }
+      const word = intro.querySelector('.intro__word');
+      fitOne(word);
+      let n = 0;
+      setTimeout(() => {
+        const t = setInterval(() => {
+          word.classList.toggle('is-italic'); fitOne(word);
+          if (++n >= 4) clearInterval(t);
+        }, 220);
+      }, 1100);
+      setTimeout(() => {
+        intro.classList.add('is-out');
+        document.body.classList.remove('is-intro');
+        setTimeout(done, 350);                 // el texto del header entra mientras sube la cortina
+        setTimeout(() => intro.remove(), 1100);
+      }, 2200);
+    };
+
+    let started = false;
+    const start = () => {
+      if (started) return;
+      started = true;
+      fitAll();
+      runIntro(play);
+
+      if (reduced || !('IntersectionObserver' in window)) {
+        document.querySelectorAll('.reveal, .fade, .anim').forEach(el => el.classList.add('is-in'));
+        return;
+      }
+
+      // Header
+      let wasOut = false;
+      new IntersectionObserver(([e]) => {
+        if (!e.isIntersecting) { wasOut = true; hero.classList.remove('is-in'); }
+        else if (wasOut) { wasOut = false; play(); }
+      }, { threshold: 0 }).observe(title);
+
+      // Secciones: aparecen al entrar en pantalla
+      // Las animaciones se repiten cada vez que un bloque entra en pantalla (bajando o subiendo)
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) e.target.classList.add('is-in');
+          else e.target.classList.remove('is-in');   // al salir de pantalla se prepara para la próxima vez
+        });
+      }, { threshold: 0.15, rootMargin: '0px 0px -5% 0px' });
+      document.querySelectorAll('.reveal, .fade, .anim').forEach(el => io.observe(el));
+
+      // Parallax suave de la foto
+      const photo = document.querySelector('.about__photo');
+      const photoImg = photo.querySelector('img');
+      let ticking = false;
+      const parallax = () => {
+        const r = photo.getBoundingClientRect();
+        const p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight; // -1..1 aprox
+        photoImg.style.setProperty('--py', `${(p * -4).toFixed(2)}%`);
+        ticking = false;
+      };
+      addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(parallax); } }, { passive: true });
+      parallax();
+
+      // Loop recta / itálica ("leanicola", "sobre mí" y todo lo que tenga la clase .swap)
+      setTimeout(() => {
+        const swaps = document.querySelectorAll('.swap');
+        setInterval(() => swaps.forEach(el => { el.classList.toggle('is-italic'); fitOne(el); }), parseInt(css('--swap')) || 600);
+      }, 1400);
+    };
+
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(start);
+    setTimeout(start, 2500);
+  })();
+</script>
+</body>
+</html>
