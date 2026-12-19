@@ -639,14 +639,29 @@
 
     // --- Etna estirada: compensa el ancho que sobra por la escala horizontal ---
     const serifs = [...document.querySelectorAll('.serif')];
+    // Las palabras que alternan recta / itálica quedan con un ancho FIJO (el mayor de los dos),
+    // así el cambio de tipografía nunca mueve ni cambia el tamaño de la sección.
+    const isLocked = (el) => el.classList.contains('swap') || el.classList.contains('intro__word');
     const fitOne = (el) => {
       el.style.margin = '0';
+      el.style.width = '';
+      let w = el.offsetWidth;
+      if (isLocked(el)) {
+        const wasItalic = el.classList.contains('is-italic');
+        el.classList.remove('is-italic'); const wUp = el.offsetWidth;
+        el.classList.add('is-italic');    const wIt = el.offsetWidth;
+        el.classList.toggle('is-italic', wasItalic);
+        w = Math.ceil(Math.max(wUp, wIt));
+        el.style.width = w + 'px';
+        el.style.textAlign = 'center';
+        el.style.whiteSpace = 'nowrap';
+      }
       const sx = parseFloat(css('--scale-x')) || 1;
-      const m = el.offsetWidth * (1 - sx) / 2;
-      el.style.margin = `0 ${-m}px`;
+      el.style.margin = `0 ${-(w * (1 - sx) / 2)}px`;
     };
     const fitAll = () => serifs.forEach(fitOne);
     addEventListener('resize', fitAll);
+    if (document.fonts) document.fonts.addEventListener('loadingdone', fitAll);
 
     // --- Nav ---
     const nav = document.querySelector('.nav');
@@ -775,7 +790,7 @@
       let n = 0;
       setTimeout(() => {
         const t = setInterval(() => {
-          word.classList.toggle('is-italic'); fitOne(word);
+          word.classList.toggle('is-italic');
           if (++n >= 4) clearInterval(t);
         }, 220);
       }, 1100);
@@ -832,7 +847,7 @@
       // Loop recta / itálica ("leanicola", "sobre mí" y todo lo que tenga la clase .swap)
       setTimeout(() => {
         const swaps = document.querySelectorAll('.swap');
-        setInterval(() => swaps.forEach(el => { el.classList.toggle('is-italic'); fitOne(el); }), parseInt(css('--swap')) || 600);
+        setInterval(() => swaps.forEach(el => el.classList.toggle('is-italic')), parseInt(css('--swap')) || 600);
       }, 1400);
     };
 
